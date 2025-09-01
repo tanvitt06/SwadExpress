@@ -9,13 +9,14 @@ import SignIn from './components/SignIn/SignIn';
 
 const App = () => {
   const [signUp, setSignUp] = useState(false);
+  const [search, setSearch] = useState("");
 
   return (
     <div className='app overflow-x-hidden'>
       {signUp?<SignIn setSignUp={setSignUp}/>:<></>}
-      <Navbar setSignUp={setSignUp}/>
+      <Navbar setSignUp={setSignUp} setSearch={setSearch}/>
       <Routes>
-        <Route path='/' element={<Home/>}/>
+        <Route path='/' element={<Home search={search}/>}/>
         <Route path='/cart' element={<Cart/>}/>
         <Route path='/order' element={<PlaceOrder/>}/>
       </Routes>

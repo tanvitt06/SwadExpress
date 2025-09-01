@@ -4,15 +4,15 @@ import Menu from '../../components/Menu/Menu';
 import FoodDisplay from '../../components/FoodDisplay/FoodDisplay';
 import AppDownload from '../../components/AppDownload/AppDownload';
 
-const Home = () => {
+const Home = ({search}) => {
   const [category, setCategory] = useState("All");
   
   return (
     <div>
       <Header/>
       <Menu category={category} setCategory={setCategory}/>
-      <FoodDisplay category={category}/>
-      <AppDownload/>
+      <FoodDisplay category={category} search={search}/>
+      <AppDownload/>  
     </div>
   );
 };
